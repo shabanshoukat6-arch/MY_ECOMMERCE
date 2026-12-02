@@ -1,0 +1,137 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row g-4">
+
+        <!-- Checkout Form -->
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0 p-4">
+
+                <h2 class="mb-4">Checkout</h2>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <h5 class="mb-3">Delivery Information</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input
+                            type="text"
+                            name="full_name"
+                            class="form-control"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input
+                            type="tel"
+                            name="phone"
+                            class="form-control"
+                            placeholder="03XXXXXXXXX"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Delivery Address</label>
+                        <textarea
+                            name="address"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Enter complete delivery address"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <hr>
+
+                    <h5 class="mb-3">Select Payment Method</h5>
+
+                    <div class="form-check border rounded p-3 mb-3">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="payment_method"
+                            value="COD"
+                            id="cod"
+                            checked
+                        >
+                        <label class="form-check-label" for="cod">
+                            <strong>Cash on Delivery</strong>
+                            <div class="text-muted small">
+                                Pay when your order arrives.
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="form-check border rounded p-3 mb-4">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="payment_method"
+                            value="ONLINE"
+                            id="online"
+                        >
+                        <label class="form-check-label" for="online">
+                            <strong>Online Payment</strong>
+                            <div class="text-muted small">
+                                Pay securely using an online payment gateway.
+                            </div>
+                        </label>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-lg w-100"
+                    >
+                        Place Order
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 p-4">
+
+                <h4 class="mb-4">Order Summary</h4>
+
+                {% for item in cart_items %}
+                    <div class="d-flex justify-content-between mb-3">
+                        <div>
+                            <strong>{{ item.product.name }}</strong>
+                            <div class="text-muted small">
+                                Quantity: {{ item.quantity }}
+                            </div>
+                        </div>
+
+                        <span>
+                            Rs. {{ item.subtotal }}
+                        </span>
+                    </div>
+                {% endfor %}
+
+                <hr>
+
+                <div class="d-flex justify-content-between">
+                    <strong>Total</strong>
+                    <strong>
+                        Rs. {{ cart.total_price }}
+                    </strong>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

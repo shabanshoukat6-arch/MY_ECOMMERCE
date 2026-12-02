@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}My Cart | ShopEase{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">My Shopping Cart</h2>
+
+{% for item in cart.items.all %}
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <h5>{{ item.product.name }}</h5>
+
+        <p>Price: Rs. {{ item.product.price }}</p>
+
+        <form method="POST"
+              action="{% url 'update_quantity' item.id %}">
+            {% csrf_token %}
+
+            <input type="number"
+                   name="quantity"
+                   value="{{ item.quantity }}"
+                   min="1"
+                   max="{{ item.product.stock }}"
+                   class="form-control mb-2"
+                   style="max-width:120px;">
+
+            <button class="btn btn-primary btn-sm">
+                Update
+            </button>
+        </form>
+
+        <p class="mt-2">
+            Subtotal: Rs. {{ item.subtotal }}
+        </p>
+
+        <form method="POST"
+              action="{% url 'remove_from_cart' item.id %}">
+            {% csrf_token %}
+
+            <button class="btn btn-danger btn-sm">
+                Remove
+            </button>
+        </form>
+
+    </div>
+</div>
+
+{% empty %}
+
+<p>Your cart is empty.</p>
+
+{% endfor %}
+
+<hr>
+
+<h4>Total: Rs. {{ cart.total_price }}</h4>
+{% if cart.items.exists %}
+    <a href="{% url 'checkout' %}"
+       class="btn btn-success mt-3">
+        Proceed to Checkout
+    </a>
+{% endif %}
+
+{% endblock %}
